@@ -16,7 +16,7 @@ Manual malaria diagnosis requires a trained pathologist to examine blood smears 
 
 **Classification task:** Binary — *Parasitized* vs. *Uninfected* erythrocytes (red blood cells).
 
-**Dataset:** [NIH Cell Image Library](https://ceb.nlm.nih.gov/repositories/malaria-datasets/) — 27,558 labeled cell images.
+**Dataset:** [NIH Cell Image Library](https://ceb.nlm.nih.gov/repositories/malaria-datasets/) — 27,558 labelled cell images (downloaded via Colab).
 
 ---
 
@@ -32,9 +32,9 @@ A custom sequential CNN built with TensorFlow/Keras:
 | **Conv Block 3** | Conv2D(128) → BatchNorm → MaxPool → Dropout(0.25) |
 | **Dense Head** | Flatten → Dense(512, ReLU) → Dropout(0.5) → Dense(1, Sigmoid) |
 
-- **Loss:** Binary cross-entropy  
-- **Optimizer:** Adam (lr=1e-4)  
-- **Augmentation:** Random flips, rotations, and zoom for generalization
+- **Loss:** Binary cross-entropy
+- **Optimizer:** Adam (lr=1e-4)
+- **Augmentation:** Random flips, rotations, and zoom for generalisation
 
 ---
 
@@ -59,11 +59,12 @@ A custom sequential CNN built with TensorFlow/Keras:
 
 ```
 Malaria-Detection-CNN/
-├── data/               # Dataset directory (see Colab for download)
+├── img/
+│   └── cell_samples.png                  # Sample output visualisations
 ├── notebooks/
 │   └── 01_malaria_cnn_classifier.ipynb   # Full training & evaluation notebook
-├── img/                # Sample output visualizations
-├── preview.jpg         # Preview image
+├── LICENSE
+├── preview.jpg                           # Preview image
 └── README.md
 ```
 
@@ -79,5 +80,5 @@ Run the full pipeline on Google Colab (no local setup required):
 
 ## Author
 
-**Avinash Chauhan** — BS-MS Mathematics, IISER Thiruvananthapuram  
+**Avinash Chauhan** — BS-MS Mathematics, IISER Thiruvananthapuram
 🌐 [Portfolio](https://avinash-chauhan-oss.github.io)
